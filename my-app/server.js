@@ -51,7 +51,7 @@ const verifyToken = (req, res, next) => {
 };
 
 // 🔑 LOGIN API
-app.post("/api/login", async (req, res) => {
+app.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
     
@@ -82,7 +82,7 @@ app.post("/api/login", async (req, res) => {
 });
 
 // 👥 GET ALL EMPLOYEES
-app.get("/api/employees", verifyToken, async (req, res) => {
+app.get("/employees", verifyToken, async (req, res) => {
   try {
     const employees = await Employee.find();
     res.json(employees);
@@ -92,7 +92,7 @@ app.get("/api/employees", verifyToken, async (req, res) => {
 });
 
 // 👤 GET SINGLE EMPLOYEE
-app.get("/api/employees/:id", verifyToken, async (req, res) => {
+app.get("/employees/:id", verifyToken, async (req, res) => {
   try {
     const employee = await Employee.findById(req.params.id);
     if (!employee) return res.status(404).json({ message: "Employee not found" });
@@ -103,7 +103,7 @@ app.get("/api/employees/:id", verifyToken, async (req, res) => {
 });
 
 // ➕ CREATE EMPLOYEE
-app.post("/api/employees", verifyToken, async (req, res) => {
+app.post("/employees", verifyToken, async (req, res) => {
   try {
     const { name, email, department, designation } = req.body;
     
