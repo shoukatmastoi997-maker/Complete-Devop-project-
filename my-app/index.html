@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple App</title>
+</head>
+<body>
+
+  <h2>Add User</h2>
+
+  <input type="text" id="name" placeholder="Enter Name"><br><br>
+  <input type="email" id="email" placeholder="Enter Email"><br><br>
+
+  <button onclick="sendData()">Submit</button>
+
+  <h3>Users List</h3>
+  <ul id="users"></ul>
+
+<script>
+async function sendData() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  await fetch("http://localhost:3000/add-user", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name, email })
+  });
+
+  loadUsers();
+}
+
+async function loadUsers() {
+  const res = await fetch("http://localhost:3000/users");
+  const data = await res.json();
+
+  const list = document.getElementById("users");
+  list.innerHTML = "";
+
+  data.forEach(user => {
+    const li = document.createElement("li");
+    li.innerText = user.name + " - " + user.email;
+    list.appendChild(li);
+  });
+}
+
+// Load users on page load
+loadUsers();
+</script>
+
+</body>
+</html>
